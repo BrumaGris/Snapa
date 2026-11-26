@@ -1,20 +1,65 @@
 @import 'tailwindcss';
 
-/*
-  Токены дизайн-системы из Figma (цвета, шрифты, отступы) добавлять сюда,
-  например:
-  @theme {
-    --color-brand: #...;
-    --font-heading: ...;
-  }
-*/
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'General Sans', Arial, sans-serif;
+  --color-ink: #010d18;
+  --color-paper: #fffdff;
+  --color-paper-muted: rgb(255 253 255 / 40%);
+  --color-paper-soft: rgb(255 253 255 / 80%);
+  --text-caption: 0.875rem;
+  --text-hero: 1.25rem;
+  --text-wordmark: 6.25rem;
+  --breakpoint-md: 30.0625rem;
+  --breakpoint-lg: 62rem;
+}
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+  --hero-gutter: 0.625rem;
+}
+
+/* 1rem = 16px at each reference frame: 375 / 768 / 1920. */
+html {
+  font-size: 4.2666666667vw;
+  background: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   margin: 0;
+}
+
+@media (min-width: 30.0625rem) {
+  html {
+    font-size: 2.0833333333vw;
+  }
+
+  :root {
+    --hero-gutter: 1.25rem;
+    --text-hero: 1.5rem;
+    --text-wordmark: 10rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  html {
+    font-size: 0.8333333333vw;
+  }
+
+  :root {
+    --hero-gutter: 1.875rem;
+    --text-hero: 3rem;
+    --text-wordmark: 20.625rem;
+  }
 }
 
 /* Уважать системную настройку «уменьшить движение» — гасит все reveal-переходы

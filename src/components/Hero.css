@@ -1,0 +1,274 @@
+.Hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-block-size: max(50.75rem, 100svh);
+  overflow: clip;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 500;
+}
+
+.Hero-media {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+}
+
+.Hero-image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.Hero-top {
+  grid-area: 1 / 1;
+  padding: var(--hero-gutter);
+}
+
+.Hero-top-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.875rem;
+}
+
+.Hero-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.5625rem;
+  block-size: 1.9375rem;
+}
+
+.Hero-logo img {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.Hero-logo-fallback {
+  font-size: 1rem;
+  letter-spacing: -0.1em;
+}
+
+.Button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-block-size: 2.5rem;
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: 62.5rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.Button:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 0.25rem;
+}
+
+.Label {
+  font-size: var(--text-caption);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.Hero-Snapa {
+  grid-area: 3 / 1;
+  justify-self: start;
+  margin: 0 var(--hero-gutter) 1.25rem;
+}
+
+.Snapa-wordmark {
+  font-size: var(--text-wordmark);
+  line-height: 1;
+  letter-spacing: -0.1em;
+  /* Figma trims this text box to the cap height/baseline, leaving the p's
+     descender visible below it. Modern CSS can preserve those font metrics. */
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.Hero-bottom {
+  grid-area: 4 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 1.25rem var(--hero-gutter);
+}
+
+.Hero-title {
+  margin: 0;
+  max-inline-size: 100%;
+  font-size: var(--text-hero);
+  font-weight: inherit;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.Hero-title-break {
+  display: none;
+}
+
+.Hero-sub-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  color: var(--color-paper-muted);
+  font-size: var(--text-caption);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.Hero-sub-left,
+.Hero-sub-right {
+  margin: 0;
+}
+
+/* Frames 05–08: keep the native text in flow (and accessible), painting
+   masked copies only for the duration of its line reveal. */
+.Hero [data-reveal-lines] {
+  position: relative;
+}
+
+.Hero[data-intro-phase]:not([data-intro-phase='done']) .Hero-logo,
+.Hero[data-intro-phase]:not([data-intro-phase='done']) .Button,
+.Hero[data-intro-phase]:not([data-intro-phase='done']) .Hero-text-source {
+  opacity: 0;
+}
+
+.Hero-line-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.Hero-line-mask {
+  position: absolute;
+  inset-inline: 0;
+  display: block;
+  clip-path: inset(0);
+}
+
+.Hero-line-mask[data-last-line] {
+  clip-path: inset(0 0 -0.2em);
+}
+
+.Hero-line-ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  white-space: pre;
+  transform: translate3d(0, calc(100% + 0.25em), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Hero[data-intro-phase] .Hero-logo,
+  .Hero[data-intro-phase] .Button,
+  .Hero[data-intro-phase] .Hero-text-source {
+    opacity: 1 !important;
+  }
+
+  .Hero-line-layer {
+    display: none;
+  }
+}
+
+/* Figma Desktop: Smart Animate, 300ms ease-in-out, whole-button opacity 70%.
+   Touch devices keep the static state; reduced motion is handled globally. */
+@media (min-width: 62rem) and (hover: hover) and (pointer: fine) {
+  .Hero-top .Button {
+    transition: opacity 300ms ease-in-out;
+  }
+
+  .Hero-top .Button:hover {
+    opacity: 0.7;
+  }
+}
+
+/* Fallback for browsers without cap-height text-box trimming. */
+@supports not (text-box-trim: trim-both) {
+  .Snapa-wordmark {
+    line-height: 0.72;
+  }
+}
+
+@media (min-width: 30.0625rem) {
+  .Hero {
+    min-block-size: max(64rem, 100svh);
+  }
+
+  .Hero-title {
+    inline-size: 26.25rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .Hero {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-block-size: max(67.5rem, 100svh);
+  }
+
+  .Hero-top {
+    display: grid;
+    grid-template-columns: 52rem minmax(0, 1fr);
+  }
+
+  .Hero-top-right {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .Button {
+    min-block-size: 3.125rem;
+    padding-inline: 1.875rem;
+  }
+
+  .Hero-Snapa {
+    grid-area: 1 / 1;
+    align-self: start;
+    margin: var(--hero-gutter);
+  }
+
+  .Hero-bottom {
+    grid-area: 3 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 45.375rem;
+    align-items: end;
+    gap: 1.875rem;
+    padding: var(--hero-gutter);
+  }
+
+  .Hero-title {
+    grid-area: 1 / 2;
+    inline-size: auto;
+    line-height: 1;
+  }
+
+  .Hero-title-break {
+    display: initial;
+  }
+
+  .Hero-title-row {
+    white-space: nowrap;
+  }
+
+  .Hero-image {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .Hero-sub-wrap {
+    grid-area: 1 / 1;
+    grid-template-columns: repeat(2, 21.75rem);
+    gap: 1.875rem;
+    color: var(--color-paper-soft);
+  }
+}

@@ -1,0 +1,61 @@
+.Preloader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  overflow: clip;
+  touch-action: none;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 500;
+  pointer-events: auto;
+}
+
+.Preloader-word {
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.Preloader-resting {
+  visibility: hidden;
+}
+
+.Preloader-letter {
+  position: absolute;
+  inset-block-start: 0;
+  display: block;
+  /* Approved independent glyph masks, with the 12px top allowance. */
+  clip-path: inset(-0.75rem 0 0);
+  visibility: visible;
+}
+
+.Preloader-line {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 1em;
+  transform: translate3d(0, var(--preloader-travel, 150%), 0);
+}
+
+.Preloader-character {
+  display: block;
+}
+
+.Preloader[data-phase='docking'] .Preloader-letter,
+.Preloader[data-phase='fading'] .Preloader-letter {
+  display: none;
+}
+
+.Preloader[data-phase='docking'] .Preloader-resting,
+.Preloader[data-phase='fading'] .Preloader-resting {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Preloader {
+    display: none;
+  }
+}
