@@ -1,0 +1,122 @@
+.Intro {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-block-size: max(50.75rem, 100svh);
+  padding: 2rem var(--hero-gutter);
+  background: var(--color-intro-bg);
+  color: var(--color-accent);
+  text-align: center;
+  font-weight: 500;
+}
+
+.Intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  inline-size: 100%;
+}
+
+.Intro-title,
+.Intro-description {
+  position: relative;
+  inline-size: 100%;
+  margin: 0;
+}
+
+.Intro-title {
+  max-inline-size: 22.1875rem;
+  font-size: 2.125rem;
+  font-weight: inherit;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.Intro-description {
+  max-inline-size: 17.5rem;
+  font-size: 0.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.Intro [data-lines-ready] .Intro-text-source {
+  opacity: 0;
+}
+
+.Intro-line-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.Intro-line-mask {
+  position: absolute;
+  inset-inline: 0;
+  display: block;
+  /* Let descenders remain visible after each line finishes revealing. */
+  clip-path: inset(0 0 -0.16em);
+}
+
+.Intro-line-mask[data-last-line] {
+  clip-path: inset(0 0 -0.2em);
+}
+
+.Intro-line-ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Intro [data-lines-ready] .Intro-text-source {
+    opacity: 1;
+  }
+
+  .Intro-line-layer {
+    display: none;
+  }
+}
+
+@media (min-width: 30.0625rem) {
+  .Intro {
+    min-block-size: max(64rem, 100svh);
+  }
+
+  .Intro-content {
+    gap: 2.5rem;
+  }
+
+  .Intro-title {
+    max-inline-size: 43rem;
+    font-size: 3.375rem;
+    line-height: 1.1;
+  }
+
+  .Intro-description {
+    max-inline-size: 20rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .Intro {
+    min-block-size: max(67.5rem, 100svh);
+  }
+
+  .Intro-content {
+    gap: 3.75rem;
+  }
+
+  .Intro-title {
+    max-inline-size: 89rem;
+    font-size: 5.5rem;
+    line-height: 1;
+  }
+
+  .Intro-description {
+    max-inline-size: 21.875rem;
+    font-size: 1rem;
+  }
+}

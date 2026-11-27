@@ -1,5 +1,7 @@
 .Hero {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 0;
   isolation: isolate;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto;
@@ -8,6 +10,16 @@
   background: var(--color-ink);
   color: var(--color-paper);
   font-weight: 500;
+}
+
+.Hero::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: #010d18;
+  opacity: var(--hero-cover-opacity, 0);
+  pointer-events: none;
+  content: '';
 }
 
 .Hero-media {

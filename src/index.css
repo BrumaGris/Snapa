@@ -12,6 +12,8 @@
   --font-sans: 'General Sans', Arial, sans-serif;
   --color-ink: #010d18;
   --color-paper: #fffdff;
+  --color-intro-bg: #faf3ef;
+  --color-accent: #de2900;
   --color-paper-muted: rgb(255 253 255 / 40%);
   --color-paper-soft: rgb(255 253 255 / 80%);
   --text-caption: 0.875rem;
@@ -32,10 +34,16 @@ html {
   background: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  scrollbar-width: none;
 }
 
 body {
   margin: 0;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 30.0625rem) {
