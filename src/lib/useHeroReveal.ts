@@ -1,7 +1,10 @@
 import { useLayoutEffect, type RefObject } from 'react'
 
 // Frames 05–08 specify order and direction; these durations are adjustable.
-const tempo = { logo: 500, button: 500, lines: 900 }
+const tempo = { logo: 500, button: 500, lines: 900, overlap: 0.5 }
+const buttonStart = tempo.logo * tempo.overlap
+const linesStart = buttonStart + tempo.button * tempo.overlap
+const revealDuration = linesStart + tempo.lines
 const lineFrames = [
   { transform: 'translate3d(0, calc(100% + 0.25em), 0)' },
   { transform: 'translate3d(0, 0, 0)' },
@@ -94,14 +97,15 @@ export function useHeroReveal(
     }
 
     function animateLines(block: TextBlock) {
-      if (!clock || clock.startTime === null) return
+      const startTime = clock?.startTime
+      if (typeof startTime !== 'number') return
       for (const ink of block.layer!.querySelectorAll<HTMLElement>(
         '.Hero-line-ink',
       )) {
         const animation = ink.animate(lineFrames, lineTiming)
         // All three text blocks, including newly wrapped lines on resize, use
         // exactly one timeline. Rebuilding masks does not restart the reveal.
-        animation.startTime = clock.startTime
+        animation.startTime = startTime + linesStart
         animations.add(animation)
         block.animations.push(animation)
       }
@@ -152,39 +156,49 @@ export function useHeroReveal(
     }
     motion.addEventListener('change', reduceMotion)
 
-    async function fade(element: HTMLElement, duration: number) {
+    function fade(element: HTMLElement, duration: number, startTime: number) {
       const animation = element.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration,
         easing: 'ease-in-out',
         fill: 'both',
       })
+      animation.startTime = startTime
       animations.add(animation)
-      await animation.finished
+      return animation
     }
 
     async function run() {
       if (motion.matches || typeof hero.animate !== 'function') return finish()
       texts.forEach(buildLines)
-      hero.dataset.introPhase = 'logo'
-      await fade(logo, tempo.logo)
-      if (disposed || ended) return
-      hero.dataset.introPhase = 'button'
-      await fade(button, tempo.button)
-      if (disposed || ended) return
-      button.inert = previousInert
-      hero.dataset.introPhase = 'lines'
-      // A targetless WAAPI clock avoids timers and gives every line the same
-      // start/end time, even when a responsive resize replaces its mask.
-      clock = new Animation(
-        new KeyframeEffect(null, [], { duration: tempo.lines }),
+      // One shared timeline starts each stage halfway through the previous one:
+      // logo at 0ms, button at 250ms, and masked text at 500ms.
+      const timeline = new Animation(
+        new KeyframeEffect(null, [], { duration: revealDuration }),
         document.timeline,
       )
-      animations.add(clock)
-      clock.play()
-      await clock.ready
+      clock = timeline
+      animations.add(timeline)
+      timeline.play()
+      await timeline.ready
       if (disposed || ended) return
+      const startTime = timeline.startTime
+      if (typeof startTime !== 'number') return finish()
+
+      fade(logo, tempo.logo, startTime)
+      const buttonAnimation = fade(
+        button,
+        tempo.button,
+        startTime + buttonStart,
+      )
+      buttonAnimation.addEventListener(
+        'finish',
+        () => {
+          if (!disposed && !ended) button.inert = previousInert
+        },
+        { once: true },
+      )
       texts.forEach(animateLines)
-      await clock.finished
+      await timeline.finished
       finish()
     }
     void run().catch(() => {

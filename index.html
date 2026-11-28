@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- This landing always begins at Hero, including reloads from a pinned slide. -->
+    <script>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+      window.scrollTo(0, 0)
+    </script>
     <!-- Critical first-paint colour, before React and the main stylesheet load. -->
     <style>
       html {

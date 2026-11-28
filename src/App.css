@@ -2,3 +2,17 @@
   position: relative;
   isolation: isolate;
 }
+
+/* Hold Intro for a full viewport before Slider rides over it. This is a flow
+   buffer, not another slide or a scripted pin. */
+.HeroIntro::after {
+  display: block;
+  block-size: 100svh;
+  background: var(--color-intro-bg);
+  content: '';
+}
+
+main[aria-busy='true'] .Intro,
+main[aria-busy='true'] .Slider {
+  visibility: hidden;
+}

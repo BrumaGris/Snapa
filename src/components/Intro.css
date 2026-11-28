@@ -1,14 +1,26 @@
 .Intro {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 1;
   display: grid;
   place-items: center;
-  min-block-size: max(50.75rem, 100svh);
+  block-size: 100svh;
+  min-block-size: 0;
   padding: 2rem var(--hero-gutter);
   background: var(--color-intro-bg);
   color: var(--color-accent);
   text-align: center;
   font-weight: 500;
+}
+
+.Intro::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: var(--slider-cover-opacity, 0);
+  pointer-events: none;
+  content: '';
 }
 
 .Intro-content {
@@ -81,10 +93,6 @@
 }
 
 @media (min-width: 30.0625rem) {
-  .Intro {
-    min-block-size: max(64rem, 100svh);
-  }
-
   .Intro-content {
     gap: 2.5rem;
   }
@@ -101,10 +109,6 @@
 }
 
 @media (min-width: 62rem) {
-  .Intro {
-    min-block-size: max(67.5rem, 100svh);
-  }
-
   .Intro-content {
     gap: 3.75rem;
   }

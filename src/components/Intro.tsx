@@ -40,23 +40,31 @@ export function Intro() {
 
   useLayoutEffect(() => {
     const section = sectionRef.current!
-    const content = contentRef.current!
     const hero = section.previousElementSibling as HTMLElement
     if (!hero?.classList.contains('Hero')) return
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const blocks: Block[] = [
-      ...section.querySelectorAll<HTMLElement>('[data-intro-lines]'),
-    ].map((element) => ({
-      element,
-      source: element.querySelector<HTMLElement>('.Intro-text-source')!,
-      layer: null,
-      animations: [],
-      layout: '',
-    }))
+      section.querySelector<HTMLElement>(
+        '.Intro-description[data-intro-lines]',
+      ),
+      section.querySelector<HTMLElement>('.Intro-title[data-intro-lines]'),
+    ]
+      .filter((element): element is HTMLElement => element !== null)
+      .map((element) => ({
+        element,
+        source: element.querySelector<HTMLElement>('.Intro-text-source')!,
+        layer: null,
+        animations: [],
+        layout: '',
+      }))
     let frame = 0
     let entered = false
     let disposed = false
+    const duration = 1200
+    const lineStagger = 100
+    const startCoverage = 0.7
+    const resetCoverage = 0.3
     const clamp = (value: number) => Math.max(0, Math.min(1, value))
 
     function clear(block: Block) {
@@ -99,8 +107,8 @@ export function Intro() {
             { transform: 'translate3d(0, 0, 0)' },
           ],
           {
-            duration: 1200,
-            delay: index * 100,
+            duration,
+            delay: index * lineStagger,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             fill: 'both',
           },
@@ -115,26 +123,26 @@ export function Intro() {
       block.element.dataset.linesReady = 'true'
     }
 
+    function buildAll(force = false) {
+      blocks.forEach((block) => build(block, force))
+    }
+
     function update() {
       frame = 0
       const introTop = section.getBoundingClientRect().top
-      // Intro's leading edge crosses one viewport: 0 at bottom, 50% at top.
-      hero.style.setProperty(
-        '--hero-cover-opacity',
-        String(
-          clamp((window.innerHeight - introTop) / window.innerHeight) * 0.5,
-        ),
+      const coverage = clamp(
+        (window.innerHeight - introTop) / window.innerHeight,
       )
+      // Keep Hero shading in sync with the section crossing the viewport.
+      hero.style.setProperty('--hero-cover-opacity', String(coverage * 0.5))
       if (motion.matches) return
-      const top = content.getBoundingClientRect().top
-      const visible = top < window.innerHeight * 0.9
-      if (visible && !entered) {
+      if (coverage >= startCoverage && !entered) {
         entered = true
         blocks.forEach((block) =>
           block.animations.forEach((animation) => animation.play()),
         )
-      } else if (!visible && entered && top >= window.innerHeight * 0.9) {
-        // Scrolling back above the content rewinds it; another descent replays.
+      } else if (coverage < resetCoverage && entered) {
+        // Keep the reveal through the upward scroll; rewind only near the start.
         entered = false
         blocks.forEach((block) =>
           block.animations.forEach((animation) => {
@@ -148,22 +156,21 @@ export function Intro() {
       if (!frame) frame = window.requestAnimationFrame(update)
     }
     const observer = new ResizeObserver(() => {
-      if (!motion.matches) blocks.forEach((block) => build(block))
+      if (!motion.matches) buildAll()
       schedule()
     })
     blocks.forEach((block) => observer.observe(block.element))
     const onMotionChange = () => {
-      if (!motion.matches) blocks.forEach((block) => build(block, true))
+      if (!motion.matches) buildAll(true)
       schedule()
     }
     motion.addEventListener('change', onMotionChange)
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
-    if (!motion.matches) blocks.forEach((block) => build(block))
+    if (!motion.matches) buildAll()
     update()
     void document.fonts.ready.then(() => {
-      if (!disposed && !motion.matches)
-        blocks.forEach((block) => build(block, true))
+      if (!disposed && !motion.matches) buildAll(true)
     })
 
     return () => {

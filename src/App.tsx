@@ -1,18 +1,41 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import { Hero } from './components/Hero'
 import { HeroPreloader } from './components/HeroPreloader'
 import { Intro } from './components/Intro'
+import { Slider } from './components/Slider'
+import { smoothScroll } from './lib/smoothScroll'
 import './App.css'
 
 function App() {
   const contentRef = useRef<HTMLElement>(null)
   const [loading, setLoading] = useState(true)
-  const completeIntro = useCallback(() => setLoading(false), [])
+  const completeIntro = useCallback(() => {
+    window.scrollTo(0, 0)
+    setLoading(false)
+  }, [])
 
-  // A restored scroll position can put Intro over Hero as soon as the
-  // preloader releases scrolling. Begin the landing sequence at the top.
+  // Keep the reset in the same paint as revealing Hero; the early restoration
+  // policy in index.html prevents the browser from returning to a pinned slide.
   useLayoutEffect(() => {
-    if (!loading) window.scrollTo(0, 0)
+    window.scrollTo(0, 0)
+  }, [loading])
+
+  useEffect(() => {
+    if (loading) return
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: true })
+    smoothScroll.current = lenis
+    return () => {
+      smoothScroll.current = null
+      lenis.destroy()
+    }
   }, [loading])
 
   return (
@@ -22,6 +45,7 @@ function App() {
           <Hero introReady={!loading} />
           <Intro />
         </div>
+        <Slider />
       </main>
       {loading && (
         <>

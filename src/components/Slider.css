@@ -1,0 +1,192 @@
+.Slider-stage {
+  position: relative;
+  z-index: 2;
+  block-size: 400svh;
+  margin-block-start: -100svh;
+}
+
+.Slider {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  block-size: 100svh;
+  padding: 0.625rem;
+  background: var(--color-intro-bg);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.Slider-Img-wrap {
+  position: relative;
+  flex: 1 1 0%;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.Slider-Img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  visibility: hidden;
+}
+
+.Slider-Img[data-active] {
+  visibility: visible;
+}
+
+.Slider-right {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* Only hide the reveal targets after JS has armed the viewport trigger. */
+.Slider-right[data-reveal='pending'] .Slider-title,
+.Slider-right[data-reveal='pending'] .Slider-list-button {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+.Slider-right[data-reveal='pending'] .Slider-list-line {
+  transform: scaleX(0);
+}
+
+.Slider-title {
+  margin: 0;
+  color: rgb(222 41 0 / 40%);
+  font-size: 0.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.Slider-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Slider-list-item {
+  position: relative;
+  padding-block: 1.25rem;
+  transition: opacity 200ms ease-out;
+}
+
+.Slider-list-item:not([data-active]) {
+  opacity: 0.4;
+}
+
+.Slider-list-button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+
+.Slider-list-button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 0.25rem;
+}
+
+.Slider-list-item:not([data-active]):focus-within {
+  opacity: 0.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .Slider-list-item:not([data-active]):hover {
+    opacity: 0.75;
+  }
+}
+
+.Slider-list-number,
+.Slider-list-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.Slider-list-number {
+  flex: none;
+}
+
+.Slider-list-title {
+  font-weight: inherit;
+}
+
+.Slider-list-line {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 1px;
+  background: currentcolor;
+  transform-origin: left center;
+}
+
+@media (min-width: 30.0625rem) {
+  .Slider {
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .Slider-right {
+    gap: 0.625rem;
+  }
+
+  .Slider-list-button {
+    gap: 1.25rem;
+  }
+
+  .Slider-list-number,
+  .Slider-list-title {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .Slider {
+    flex-direction: row;
+    gap: 1.875rem;
+    padding: 1.875rem;
+  }
+
+  .Slider-right {
+    flex: 1 1 0%;
+    justify-content: flex-end;
+    gap: 1rem;
+    min-inline-size: 0;
+  }
+
+  .Slider-title {
+    font-size: 1rem;
+  }
+
+  .Slider-list-item {
+    padding-block: 2.5rem;
+  }
+
+  .Slider-list-button {
+    gap: 2.5rem;
+  }
+
+  .Slider-list-number,
+  .Slider-list-title {
+    font-size: 2.75rem;
+  }
+}
