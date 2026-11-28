@@ -1,7 +1,8 @@
 .Slider-stage {
   position: relative;
   z-index: 2;
-  block-size: 400svh;
+  /* Let the fourth slide settle for half a viewport before Mask rides in. */
+  block-size: 500svh;
   margin-block-start: -100svh;
 }
 
@@ -16,6 +17,16 @@
   background: var(--color-intro-bg);
   color: var(--color-accent);
   font-weight: 500;
+}
+
+.Slider::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: var(--mask-cover-opacity, 0);
+  pointer-events: none;
+  content: '';
 }
 
 .Slider-Img-wrap {

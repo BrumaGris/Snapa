@@ -1,0 +1,257 @@
+.BigPrint-stage {
+  position: relative;
+  z-index: 4;
+  /* Keep the section pinned while its timed reveal runs, then leave the
+     completed composition in view before the pin releases. */
+  block-size: 300svh;
+  margin-block-start: -100svh;
+  background: var(--color-intro-bg);
+}
+
+.BigPrint-pin {
+  position: sticky;
+  top: 0;
+  block-size: 100svh;
+  background: var(--color-intro-bg);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.BigPrint-layout {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding: 2.5rem 0.625rem;
+  box-sizing: border-box;
+}
+
+.BigPrint-copy {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.BiggPrints-title,
+.BiggPrints-middle-title,
+.BiggPrints-middle-numbers,
+.BiggPrints-middle-sub,
+.BiggPrints-text {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.BiggPrints-title {
+  position: relative;
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+}
+
+.BiggPrints-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-start: 2.5rem;
+}
+
+.BiggPrints-middle-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.BiggPrints-middle-title,
+.BiggPrints-middle-sub {
+  font-size: 0.875rem;
+  line-height: 1.1;
+}
+
+.BiggPrints-middle-numbers {
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+}
+
+.BiggPrints-middle-numbers span {
+  color: rgb(222 41 0 / 40%);
+}
+
+.BiggPrints-middle-sub {
+  margin-block-start: 0.625rem;
+}
+
+.BiggPrints-text {
+  position: relative;
+  margin-block-start: 2.5rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+
+.BigPrint-stage[data-anim-ready] .BiggPrints-title-source,
+.BigPrint-stage[data-anim-ready] .BiggPrints-text-source {
+  opacity: 0;
+}
+
+.BigPrint-stage[data-anim-ready] .BiggPrints-middle-title,
+.BigPrint-stage[data-anim-ready] .BiggPrints-middle-numbers,
+.BigPrint-stage[data-anim-ready] .BiggPrints-middle-sub {
+  opacity: 0;
+}
+
+.BiggPrints-title-layer,
+.BiggPrints-text-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.BiggPrints-glyph-mask,
+.BiggPrints-line-mask {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+}
+
+.BiggPrints-glyph {
+  display: block;
+  white-space: pre;
+}
+
+.BiggPrints-line-mask {
+  inset-inline: 0;
+  text-align: inherit;
+}
+
+.BiggPrints-line-ink {
+  display: block;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .BigPrint-stage[data-anim-ready] .BiggPrints-title-source,
+  .BigPrint-stage[data-anim-ready] .BiggPrints-text-source,
+  .BigPrint-stage[data-anim-ready] .BiggPrints-middle-title,
+  .BigPrint-stage[data-anim-ready] .BiggPrints-middle-numbers,
+  .BigPrint-stage[data-anim-ready] .BiggPrints-middle-sub {
+    opacity: 1;
+    transform: none;
+  }
+
+  .BiggPrints-title-layer,
+  .BiggPrints-text-layer {
+    display: none;
+  }
+}
+
+.BigPrint-right {
+  flex: 1 1 0%;
+  min-block-size: 0;
+  margin-block-start: 3.75rem;
+  overflow: hidden;
+}
+
+.BigPrint-right picture {
+  display: block;
+  block-size: 100%;
+}
+
+.BigPrint-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 30.0625rem) {
+  .BigPrint-layout {
+    padding: 3.75rem 1.25rem;
+  }
+
+  .BigPrint-copy {
+    align-items: stretch;
+  }
+
+  .BiggPrints-title {
+    font-size: 5.25rem;
+  }
+
+  .BiggPrints-middle {
+    align-items: stretch;
+    margin-block-start: 2.5rem;
+  }
+
+  .BiggPrints-middle-top {
+    align-items: stretch;
+  }
+
+  .BiggPrints-middle-numbers {
+    font-size: 5.25rem;
+  }
+
+  .BiggPrints-text {
+    margin-block-start: 2.5rem;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+
+  .BigPrint-right {
+    margin-block-start: 3.75rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .BigPrint-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.875rem;
+    padding: 1.875rem;
+  }
+
+  .BigPrint-copy {
+    align-items: stretch;
+    justify-content: space-between;
+    min-inline-size: 0;
+    text-align: left;
+  }
+
+  .BiggPrints-title {
+    inline-size: 100%;
+    font-size: 11.875rem;
+    line-height: 0.9;
+    text-align: left;
+  }
+
+  .BiggPrints-middle {
+    align-items: flex-start;
+    margin-block-start: 0;
+  }
+
+  .BiggPrints-middle-top {
+    align-items: flex-start;
+  }
+
+  .BiggPrints-middle-title,
+  .BiggPrints-middle-sub {
+    font-size: 1rem;
+  }
+
+  .BiggPrints-middle-numbers {
+    font-size: 11.875rem;
+  }
+
+  .BiggPrints-text {
+    margin-block-start: 0;
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+
+  .BigPrint-right {
+    margin-block-start: 0;
+  }
+}

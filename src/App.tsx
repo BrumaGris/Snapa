@@ -7,9 +7,11 @@ import {
 } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { BigPrint } from './components/BigPrint'
 import { Hero } from './components/Hero'
 import { HeroPreloader } from './components/HeroPreloader'
 import { Intro } from './components/Intro'
+import { Mask } from './components/Mask'
 import { Slider } from './components/Slider'
 import { smoothScroll } from './lib/smoothScroll'
 import './App.css'
@@ -46,6 +48,8 @@ function App() {
           <Intro />
         </div>
         <Slider />
+        <Mask />
+        <BigPrint />
       </main>
       {loading && (
         <>
