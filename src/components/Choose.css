@@ -1,8 +1,9 @@
 .Choose {
   position: relative;
   z-index: 5;
-  /* Three slide changes, then two viewports for the photo-to-print transition. */
-  block-size: 600svh;
+  /* Three slide changes, two viewports for the print transition, then one full
+     viewport to view the settled Presets before Steps rides over. */
+  block-size: 700svh;
   margin-block-start: -100svh;
   background: var(--color-intro-bg);
   color: var(--color-paper);
@@ -18,6 +19,16 @@
   block-size: 100svh;
   overflow: hidden;
   isolation: isolate;
+}
+
+.Choose-pin::after {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: var(--steps-cover-opacity, 0);
+  pointer-events: none;
+  content: '';
 }
 
 .Choose-transition-scene {

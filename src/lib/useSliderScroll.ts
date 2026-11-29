@@ -6,6 +6,8 @@ const transition = {
   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 } as const
 const revealDuration = 700
+const scrollDuration = 0.7
+const scrollEasing = (t: number) => 1 - Math.pow(1 - t, 3)
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
@@ -270,6 +272,8 @@ export function useSliderScroll(
       goTo(index)
       if (smoothScroll.current) {
         smoothScroll.current.scrollTo(pendingTop, {
+          duration: scrollDuration,
+          easing: scrollEasing,
           onComplete: () => {
             if (thisClick === clickGeneration) cancelClick()
           },
