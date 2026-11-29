@@ -36,6 +36,7 @@ export function Slider() {
   return (
     <section
       className="Slider-stage"
+      id="slider"
       aria-labelledby="slider-heading"
       ref={sectionRef}
     >

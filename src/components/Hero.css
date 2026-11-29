@@ -79,6 +79,7 @@
   background: var(--color-paper);
   color: var(--color-ink);
   font: inherit;
+  cursor: pointer;
 }
 
 .Button:focus-visible {

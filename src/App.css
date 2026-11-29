@@ -12,7 +12,59 @@
   content: '';
 }
 
-main[aria-busy='true'] .Intro,
-main[aria-busy='true'] .Slider {
+main[aria-busy='true']:not([data-restoring]) .Intro,
+main[aria-busy='true']:not([data-restoring]) .Slider {
   visibility: hidden;
+}
+
+/* A restored section is already in its final reveal state when the preloader
+   fades. Native text stays in the DOM; moving duplicates are never exposed. */
+.Intro[data-restored] .Intro-text-source,
+.Slider-stage[data-restored] .Slider-title,
+.Slider-stage[data-restored] .Slider-list-button,
+.BigPrint-stage[data-restored] .BiggPrints-title-source,
+.BigPrint-stage[data-restored] .BiggPrints-text-source,
+.BigPrint-stage[data-restored] .BiggPrints-middle-title,
+.BigPrint-stage[data-restored] .BiggPrints-middle-numbers,
+.BigPrint-stage[data-restored] .BiggPrints-middle-sub,
+.Steps[data-restored] .Steps-title-variant,
+.Steps[data-restored] .Steps-sub-source,
+.Footer[data-restored] .Footer-title-mobile,
+.Footer[data-restored] .Footer-title-tablet,
+.Footer[data-restored] .Footer-title-desktop,
+.Footer[data-restored] .Footer-logo,
+.Footer[data-restored] .Footer-menu-title,
+.Footer[data-restored] .Footer-link-big a,
+.Footer[data-restored] .Footer-text-source,
+.Footer[data-restored] .Footer-social-wrap,
+.Footer[data-restored] .Footer-email-wrap,
+.Footer[data-restored] .Footer-location {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.Slider-stage[data-restored] .Slider-list-line,
+.Footer[data-restored] .Footer-logo-rule,
+.Footer[data-restored] .Footer-menu-rule,
+.Footer[data-restored] .Footer-text-rule {
+  transform: scaleX(1) !important;
+}
+
+.Intro[data-restored] .Intro-line-layer,
+.BigPrint-stage[data-restored] .BiggPrints-title-layer,
+.BigPrint-stage[data-restored] .BiggPrints-text-layer,
+.Steps[data-restored] .Steps-title-layer,
+.Steps[data-restored] .Steps-sub-layer,
+.Footer[data-restored] .Footer-title-layer,
+.Footer[data-restored] .Footer-text-layer,
+.Footer[data-restored] .Footer-link-mask {
+  display: none !important;
+}
+
+@media (min-width: 62rem) and (hover: hover) and (pointer: fine) {
+  .Footer[data-restored] .Footer-link-big a:hover,
+  .Footer[data-restored] .Footer-link-small a:hover,
+  .Footer[data-restored] a.Footer-link-small:hover {
+    opacity: 0.7 !important;
+  }
 }

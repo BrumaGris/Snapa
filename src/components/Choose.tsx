@@ -262,6 +262,7 @@ export function Choose() {
   return (
     <section
       className="Choose"
+      id="choose"
       aria-labelledby="Choose-heading"
       ref={sectionRef}
     >

@@ -1,6 +1,6 @@
 import { heroAssets } from '../lib/heroAssets'
 
-export function HeroHeader() {
+export function HeroHeader({ onOrder }: { onOrder: () => void }) {
   return (
     <header className="Hero-top">
       <div className="Hero-top-right">
@@ -14,12 +14,11 @@ export function HeroHeader() {
             </span>
           )}
         </div>
-        {/* The order section is outside the current scope. No fake checkout. */}
         <button
           className="Button"
           type="button"
-          aria-disabled="true"
-          title="Ordering is not available yet"
+          onClick={onOrder}
+          aria-haspopup="dialog"
         >
           <span className="Label">Order</span>
         </button>

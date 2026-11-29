@@ -74,7 +74,12 @@ export function Steps() {
   const goToStep = useStepsScroll(stageRef)
 
   return (
-    <section className="Steps" aria-labelledby="steps-title" ref={stageRef}>
+    <section
+      className="Steps"
+      id="steps"
+      aria-labelledby="steps-title"
+      ref={stageRef}
+    >
       <div className="Steps-pin">
         <div className="Steps-title-wrap">
           <h2 className="Steps-title" id="steps-title">

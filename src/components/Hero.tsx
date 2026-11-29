@@ -4,19 +4,29 @@ import { HeroHeader } from './HeroHeader'
 import { HeroMedia } from './HeroMedia'
 import './Hero.css'
 
-export function Hero({ introReady }: { introReady: boolean }) {
+export function Hero({
+  introReady,
+  restored = false,
+  onOrder,
+}: {
+  introReady: boolean
+  restored?: boolean
+  onOrder: () => void
+}) {
   const heroRef = useRef<HTMLElement>(null)
-  useHeroReveal(heroRef, introReady)
+  useHeroReveal(heroRef, introReady && !restored)
 
   return (
     <section
       className="Hero"
       aria-labelledby="hero-title"
       ref={heroRef}
-      data-intro-phase={introReady ? 'revealing' : 'waiting'}
+      data-intro-phase={
+        introReady ? (restored ? 'done' : 'revealing') : 'waiting'
+      }
     >
       <HeroMedia />
-      <HeroHeader />
+      <HeroHeader onOrder={onOrder} />
 
       <p className="Hero-Snapa Snapa-wordmark">Snapa</p>
 

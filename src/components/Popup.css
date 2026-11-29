@@ -1,0 +1,418 @@
+.Popup {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 1.25rem 0.625rem 0;
+  overflow: hidden;
+  background: var(--color-intro-bg);
+  color: var(--color-ink);
+  color-scheme: light;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transform: translate3d(100%, 0, 0);
+}
+
+.Popup-header {
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex: none;
+  block-size: 3.125rem;
+  border-bottom: 1px solid rgb(1 13 24 / 20%);
+  background: var(--color-intro-bg);
+}
+
+.Popup-logo {
+  display: block;
+  inline-size: 2.75rem;
+  block-size: 1.75rem;
+  filter: brightness(0) saturate(100%) invert(5%) sepia(24%) saturate(1640%)
+    hue-rotate(172deg) brightness(96%);
+}
+
+.Popup-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.875rem;
+  block-size: 1.875rem;
+  padding: 0;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: opacity 300ms ease-in-out;
+}
+
+.Popup-scroll {
+  flex: 1 1 0%;
+  min-block-size: 0;
+  margin-block-start: 0.625rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.Popup-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.Popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-block-size: 100%;
+  padding-block-end: 5rem;
+}
+
+.Popup-img {
+  flex: none;
+  inline-size: 100%;
+  block-size: 12.5rem;
+  background: rgb(1 13 24 / 2%);
+  background-image: var(--popup-image, none);
+  background-position: center;
+  background-size: cover;
+}
+
+.Popup-form,
+.Popup-form-top,
+.Popup-form-bottom {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: 1.25rem;
+}
+
+.Popup-form {
+  flex: 1;
+}
+
+.Popup-form-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.Popup-form-title span {
+  color: rgb(1 13 24 / 50%);
+}
+
+.Popup-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.Popup-form-card-list-title,
+.Popup-form-fields-title {
+  margin: 0 0 0.625rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: rgb(1 13 24 / 50%);
+}
+
+.Popup-form-fields-title {
+  margin-bottom: 1rem;
+  color: var(--color-ink);
+}
+
+.Popup-form-card-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.Popup-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-inline-size: 0;
+  block-size: 6.25rem;
+  padding: 0.625rem;
+  border: 1px solid rgb(1 13 24 / 20%);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.Popup-form-card-list-accessories .Popup-card {
+  block-size: 7.1875rem;
+}
+
+.Popup-card[data-selected] {
+  border-color: var(--color-ink);
+  background: rgb(1 13 24 / 2%);
+}
+
+.Popup-card-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.Popup-card:has(.Popup-card-input:focus-visible),
+.Popup-close:focus-visible,
+.Button-form:focus-visible,
+.Input:focus-within {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.Popup-card-mobile-break {
+  display: none;
+}
+
+.Popup-card-title,
+.Popup-card-price {
+  position: relative;
+  z-index: 1;
+}
+
+.Popup-card-img {
+  position: absolute;
+  inset: 18% 0 auto;
+  display: block;
+  inline-size: 100%;
+  block-size: 65%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.Popup-form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+.Input {
+  display: block;
+  min-inline-size: 0;
+  block-size: 3rem;
+  background: rgb(1 13 24 / 2%);
+}
+
+.Input-control {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  padding-inline: 1.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: 500 0.875rem / 1.1 var(--font-sans);
+  letter-spacing: -0.02em;
+  outline: 0;
+}
+
+.Input-control::placeholder {
+  color: rgb(1 13 24 / 50%);
+  opacity: 1;
+}
+
+.Popup-form-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  border-top: 1px solid rgb(1 13 24 / 20%);
+  padding-block-start: 1.25rem;
+}
+
+.Popup-form-price {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.Popup-notice {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.1;
+}
+
+.Button-form {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 3.125rem;
+  border: 0;
+  border-radius: 62.5rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font: 500 0.875rem / 1.1 var(--font-sans);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: opacity 300ms ease-in-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .Button-form:hover,
+  .Popup-close:hover {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 30rem) {
+  .Popup-card-mobile-break {
+    display: initial;
+  }
+}
+
+@media (min-width: 30.0625rem) {
+  .Popup {
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .Popup-header {
+    block-size: 3.75rem;
+    padding-block-end: 1.25rem;
+  }
+
+  .Popup-logo {
+    block-size: 2rem;
+  }
+
+  .Popup-close {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  .Popup-scroll {
+    margin-block-start: 1.25rem;
+  }
+
+  .Popup-img {
+    block-size: 27.8125rem;
+  }
+
+  .Popup-form-title {
+    font-size: 2rem;
+  }
+
+  .Popup-form-card-list-title {
+    margin-bottom: 1rem;
+  }
+
+  .Popup-form-card-list {
+    gap: 1rem;
+  }
+
+  .Popup-card,
+  .Popup-form-card-list-accessories .Popup-card {
+    block-size: 9.375rem;
+    padding: 1rem;
+  }
+
+  .Popup-card-img {
+    inset-block-start: 12%;
+    block-size: 76%;
+  }
+
+  .Popup-form-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .Input {
+    block-size: 3.4375rem;
+  }
+
+  .Popup-form-total {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .Popup-form-price {
+    font-size: 3rem;
+    line-height: 1;
+  }
+
+  .Button-form {
+    inline-size: 20.875rem;
+    block-size: 3.75rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .Popup {
+    padding: 1.875rem 1.875rem 0;
+  }
+
+  .Popup-header {
+    block-size: 4.375rem;
+    padding-block-end: 1.875rem;
+  }
+
+  .Popup-scroll {
+    margin-block-start: 1.875rem;
+  }
+
+  .Popup-content {
+    flex-direction: row;
+    gap: 1.875rem;
+    padding-block-end: 1.875rem;
+  }
+
+  .Popup-img,
+  .Popup-form {
+    flex: 1 1 0%;
+    min-inline-size: 0;
+  }
+
+  .Popup-img {
+    block-size: auto;
+    align-self: stretch;
+  }
+
+  .Popup-form {
+    justify-content: space-between;
+    gap: 1.875rem;
+  }
+
+  .Popup-form-top,
+  .Popup-form-bottom {
+    gap: 1.875rem;
+  }
+
+  .Popup-form-title {
+    font-size: 2.75rem;
+  }
+
+  .Popup-card,
+  .Popup-form-card-list-accessories .Popup-card {
+    font-size: 1rem;
+  }
+
+  .Popup-form-total {
+    padding-block-start: 1.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Popup-close,
+  .Button-form {
+    transition: none;
+  }
+}

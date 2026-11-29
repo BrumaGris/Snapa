@@ -81,9 +81,16 @@ async function imageReady(image: HTMLImageElement | null, signal: AbortSignal) {
 type Props = {
   contentRef: RefObject<HTMLElement | null>
   onComplete: () => void
+  returning?: boolean
+  onBeforeFade?: () => void | Promise<void>
 }
 
-export function HeroPreloader({ contentRef, onComplete }: Props) {
+export function HeroPreloader({
+  contentRef,
+  onComplete,
+  returning = false,
+  onBeforeFade,
+}: Props) {
   const overlayRef = useRef<HTMLDivElement>(null)
   const wordRef = useRef<HTMLParagraphElement>(null)
 
@@ -300,8 +307,12 @@ export function HeroPreloader({ contentRef, onComplete }: Props) {
       signal.throwIfAborted()
       stage = 'fading'
       overlay.dataset.phase = 'fading'
+      // The overlay is still fully opaque. Position and settle the requested
+      // section before the first transparent frame, not after unmounting it.
+      await abortable(Promise.resolve(onBeforeFade?.()), signal)
+      await pause(50, signal)
       const fade = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: tempo.dissolve,
+        duration: returning ? 300 : tempo.dissolve,
         easing: 'ease-in-out',
         fill: 'forwards',
       })
@@ -325,7 +336,7 @@ export function HeroPreloader({ contentRef, onComplete }: Props) {
       html.style.overflow = previousOverflow
       html.style.scrollbarGutter = previousGutter
     }
-  }, [contentRef, onComplete])
+  }, [contentRef, onComplete, returning, onBeforeFade])
 
   return (
     <div className="Preloader" ref={overlayRef} aria-hidden="true">

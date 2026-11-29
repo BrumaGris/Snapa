@@ -286,6 +286,12 @@ export function useStepsScroll(stageRef: RefObject<HTMLElement | null>) {
     }
 
     function onWheel(event: WheelEvent) {
+      // On tablet/phone, let native scrolling leave and re-enter the footer.
+      // Capturing wheel events here can swallow reverse swipes at the end.
+      if (
+        window.matchMedia('(max-width: 61.9375rem), (pointer: coarse)').matches
+      )
+        return
       if (Math.abs(event.deltaY) < 6 || event.ctrlKey) return
       const viewport = pin.clientHeight
       const top = stage.getBoundingClientRect().top

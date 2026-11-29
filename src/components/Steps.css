@@ -18,6 +18,16 @@
   font-weight: 500;
 }
 
+.Steps-pin::after {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: var(--footer-cover-opacity, 0);
+  pointer-events: none;
+  content: '';
+}
+
 .Steps-title-wrap {
   display: flex;
   flex-direction: column;

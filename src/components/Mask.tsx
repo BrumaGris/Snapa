@@ -79,7 +79,12 @@ export function Mask() {
   }, [])
 
   return (
-    <section className="Mask-stage" ref={stageRef} aria-label="Camera details">
+    <section
+      className="Mask-stage"
+      id="mask"
+      ref={stageRef}
+      aria-label="Camera details"
+    >
       <div className="Mask-pin">
         {maskSlides.map((slide, index) => (
           <div

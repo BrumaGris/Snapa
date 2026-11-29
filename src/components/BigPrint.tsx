@@ -24,6 +24,7 @@ export function BigPrint() {
   return (
     <section
       className="BigPrint-stage"
+      id="big-print"
       ref={stageRef}
       aria-labelledby="BigPrint-heading"
     >
