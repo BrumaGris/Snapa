@@ -8,6 +8,7 @@ import {
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { BigPrint } from './components/BigPrint'
+import { Choose } from './components/Choose'
 import { Hero } from './components/Hero'
 import { HeroPreloader } from './components/HeroPreloader'
 import { Intro } from './components/Intro'
@@ -50,6 +51,7 @@ function App() {
         <Slider />
         <Mask />
         <BigPrint />
+        <Choose />
       </main>
       {loading && (
         <>

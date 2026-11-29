@@ -1,0 +1,222 @@
+.Presets {
+  position: relative;
+  z-index: 6;
+  min-block-size: 100svh;
+  overflow: hidden;
+  background: var(--color-intro-bg);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.Presets-top,
+.Presets-bottom {
+  position: absolute;
+  z-index: 0;
+  inset-inline: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 0.625rem;
+}
+
+.Presets-top {
+  top: 1.25rem;
+}
+
+.Presets-bottom {
+  bottom: 1.25rem;
+}
+
+.Presets-top p,
+.Presets-bottom p {
+  flex: 0 1 10rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.Presets-top-right,
+.Presets-bottom-right {
+  text-align: right;
+}
+
+.Presets-desktop-break {
+  display: none;
+}
+
+.Presets-title {
+  position: absolute;
+  z-index: 0;
+  top: 6.5625rem;
+  inset-inline: 0;
+  margin: 0;
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+  text-align: center;
+}
+
+.Presets-title span {
+  display: block;
+}
+
+.Presets-card {
+  position: absolute;
+  z-index: 1;
+  top: 62%;
+  left: 50%;
+  inline-size: 19.25rem;
+  margin: 0;
+  padding: 0.625rem;
+  background: #fffdff url('../assets/choose/paper.png') center / cover;
+  box-shadow: 1rem 1rem 1.333rem rgb(1 13 24 / 10%);
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
+
+.Presets-photo {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 288 / 324;
+  object-fit: cover;
+  object-position: center;
+}
+
+.Presets-card-bottom {
+  display: flex;
+  flex-direction: column;
+  block-size: 4.4375rem;
+  padding-top: 0.625rem;
+  font-family: 'Kobzar KS', 'Segoe Print', 'Brush Script MT', cursive;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.Presets-card-date {
+  font-size: 1.125rem;
+}
+
+.Presets-card-city {
+  align-self: flex-end;
+  font-size: 2.675rem;
+}
+
+@media (min-width: 30.0625rem) {
+  .Presets-top,
+  .Presets-bottom {
+    padding-inline: 1.25rem;
+  }
+
+  .Presets-top {
+    top: 3.75rem;
+  }
+
+  .Presets-bottom {
+    bottom: 3.75rem;
+  }
+
+  .Presets-top p,
+  .Presets-bottom p {
+    flex-basis: 14.375rem;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .Presets-title {
+    top: 8.5rem;
+    font-size: 5.25rem;
+  }
+
+  .Presets-card {
+    top: 56%;
+    inline-size: 31.875rem;
+    padding: 1rem;
+    box-shadow: 1.662rem 1.662rem 2.216rem rgb(1 13 24 / 10%);
+  }
+
+  .Presets-photo {
+    aspect-ratio: 478 / 538;
+  }
+
+  .Presets-card-bottom {
+    block-size: 7.25rem;
+    padding-top: 1rem;
+  }
+
+  .Presets-card-date {
+    font-size: 1.875rem;
+  }
+
+  .Presets-card-city {
+    font-size: 4.375rem;
+  }
+}
+
+@media (min-width: 30.0625rem) and (max-width: 61.9375rem) {
+  .Presets-card {
+    top: 53%;
+  }
+}
+
+@media (min-width: 62rem) {
+  .Presets-desktop-break {
+    display: initial;
+  }
+
+  .Presets-top,
+  .Presets-bottom {
+    padding-inline: 1.875rem;
+  }
+
+  .Presets-top {
+    top: 1.875rem;
+  }
+
+  .Presets-bottom {
+    bottom: 1.875rem;
+  }
+
+  .Presets-top p,
+  .Presets-bottom p {
+    flex-basis: 25rem;
+    font-size: 1.25rem;
+  }
+
+  .Presets-top .Presets-top-right {
+    flex-basis: 18.5rem;
+  }
+
+  .Presets-bottom .Presets-bottom-right {
+    flex-basis: 21rem;
+  }
+
+  .Presets-title {
+    top: 1.875rem;
+    font-size: 11.875rem;
+    letter-spacing: -0.1em;
+  }
+
+  .Presets-card {
+    top: 50%;
+    inline-size: 37.5rem;
+    padding: 1.25rem;
+    box-shadow: 1.943rem 1.943rem 2.59rem rgb(1 13 24 / 10%);
+  }
+
+  .Presets-photo {
+    aspect-ratio: 560 / 628;
+  }
+
+  .Presets-card-bottom {
+    block-size: 8.5625rem;
+    padding-top: 1.25rem;
+  }
+
+  .Presets-card-date {
+    font-size: 2.192rem;
+  }
+
+  .Presets-card-city {
+    font-size: 5.115rem;
+  }
+}

@@ -17,6 +17,16 @@
   font-weight: 500;
 }
 
+.BigPrint-pin::after {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: var(--choose-cover-opacity, 0);
+  pointer-events: none;
+  content: '';
+}
+
 .BigPrint-layout {
   display: flex;
   flex-direction: column;
