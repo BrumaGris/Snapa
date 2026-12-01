@@ -1,9 +1,10 @@
-// Optional until the original Figma artwork is available. Vite bundles these
-// URLs with the correct base path for both localhost and GitHub Pages.
-const artwork = import.meta.glob<string>(
-  '../assets/hero/*.{avif,webp,png,jpg,jpeg,svg}',
-  { eager: true, query: '?url', import: 'default' },
-)
+// Use the supplied WebP photos and SVG logo without bundling duplicate PNGs.
+// Vite resolves URLs for both localhost and GitHub Pages.
+const artwork = import.meta.glob<string>('../assets/hero/*.{webp,svg}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
 
 function asset(name: string, extensions: string[]) {
   for (const extension of extensions) {
@@ -13,7 +14,7 @@ function asset(name: string, extensions: string[]) {
   return undefined
 }
 
-const photoFormats = ['avif', 'webp', 'png', 'jpg', 'jpeg']
+const photoFormats = ['webp']
 
 export const heroAssets = {
   desktop: asset('hero-desktop', photoFormats),

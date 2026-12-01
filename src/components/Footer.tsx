@@ -5,16 +5,16 @@ import './Footer.css'
 
 // Optional until the three rendered backgrounds are placed in assets/footer.
 // Vite picks up new files automatically during local development and at build.
-const images = import.meta.glob<string>('../assets/footer/Footer-bg-*.png', {
+const images = import.meta.glob<string>('../assets/footer/Footer-bg-*.webp', {
   eager: true,
   query: '?url',
   import: 'default',
 })
-const desktopImage = images['../assets/footer/Footer-bg-desktop.png']
+const desktopImage = images['../assets/footer/Footer-bg-desktop.webp']
 const tabletImage =
-  images['../assets/footer/Footer-bg-tablet.png'] ?? desktopImage
+  images['../assets/footer/Footer-bg-tablet.webp'] ?? desktopImage
 const mobileImage =
-  images['../assets/footer/Footer-bg-mobile.png'] ?? tabletImage
+  images['../assets/footer/Footer-bg-mobile.webp'] ?? tabletImage
 
 const menu = [
   { label: 'Camera', href: '#slider' },

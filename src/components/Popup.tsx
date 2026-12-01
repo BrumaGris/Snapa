@@ -9,13 +9,17 @@ import logo from '../assets/hero/hero-logo.svg'
 import { smoothScroll } from '../lib/smoothScroll'
 import './Popup.css'
 
-// Add only user-supplied transparent PNGs; no Figma photo is downloaded here.
-const files = import.meta.glob<string>('../assets/popup/*.png', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const image = (name: string) => files[`../assets/popup/${name}.png`]
+// Prefer user-supplied WebP exports; keep PNG for products not yet converted.
+const files = import.meta.glob<string>(
+  ['../assets/popup/*.{webp,png}', '!../assets/popup/Popup-background.png'],
+  {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  },
+)
+const image = (name: string) =>
+  files[`../assets/popup/${name}.webp`] ?? files[`../assets/popup/${name}.png`]
 const cameras = [
   { id: 'pearl', label: 'Pearl', price: 250, image: 'Popup-camera-pearl' },
   {

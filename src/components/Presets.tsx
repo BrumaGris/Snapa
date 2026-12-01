@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import portrait from '../assets/choose/Choose-img-4-desktop.png'
+import portrait from '../assets/choose/Choose-img-4-desktop.webp'
 import './Presets.css'
 
 export function Presets({ children }: { children?: ReactNode }) {

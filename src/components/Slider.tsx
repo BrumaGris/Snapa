@@ -1,8 +1,8 @@
 import { useRef } from 'react'
-import sliderImage1 from '../assets/slider/Slider-Img-1.png'
-import sliderImage2 from '../assets/slider/Slider-Img-2.png'
-import sliderImage3 from '../assets/slider/Slider-Img-3.png'
-import sliderImage4 from '../assets/slider/Slider-Img-4.png'
+import sliderImage1 from '../assets/slider/Slider-Img-1.webp'
+import sliderImage2 from '../assets/slider/Slider-Img-2.webp'
+import sliderImage3 from '../assets/slider/Slider-Img-3.webp'
+import sliderImage4 from '../assets/slider/Slider-Img-4.webp'
 import { useSliderScroll } from '../lib/useSliderScroll'
 import './Slider.css'
 

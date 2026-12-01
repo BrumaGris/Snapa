@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
-import maskImage1 from '../assets/mask/Mask-Img-1.png'
-import maskImage2 from '../assets/mask/Mask-Img-2.png'
-import maskImage3 from '../assets/mask/Mask-Img-3.png'
+import maskImage1 from '../assets/mask/Mask-Img-1.webp'
+import maskImage2 from '../assets/mask/Mask-Img-2.webp'
+import maskImage3 from '../assets/mask/Mask-Img-3.webp'
 import './Mask.css'
 
 // The images are named by subject, not by the order of the Figma layers.

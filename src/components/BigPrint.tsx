@@ -1,21 +1,21 @@
 import { useRef } from 'react'
-import fallbackImage from '../assets/slider/Slider-Img-4.png'
+import fallbackImage from '../assets/slider/Slider-Img-4.webp'
 import { useBigPrintScroll } from '../lib/useBigPrintScroll'
 import './BigPrint.css'
 
 // Each export is optional until the matching image is placed in assets/bigprint.
 // Vite picks up new files automatically during local development and at build time.
-const images = import.meta.glob<string>('../assets/bigprint/BigPrint-*.png', {
+const images = import.meta.glob<string>('../assets/bigprint/BigPrint-*.webp', {
   eager: true,
   query: '?url',
   import: 'default',
 })
 const desktopImage =
-  images['../assets/bigprint/BigPrint-desktop.png'] ?? fallbackImage
+  images['../assets/bigprint/BigPrint-desktop.webp'] ?? fallbackImage
 const tabletImage =
-  images['../assets/bigprint/BigPrint-tablet.png'] ?? desktopImage
+  images['../assets/bigprint/BigPrint-tablet.webp'] ?? desktopImage
 const mobileImage =
-  images['../assets/bigprint/BigPrint-mobile.png'] ?? tabletImage
+  images['../assets/bigprint/BigPrint-mobile.webp'] ?? tabletImage
 
 export function BigPrint() {
   const stageRef = useRef<HTMLElement>(null)
