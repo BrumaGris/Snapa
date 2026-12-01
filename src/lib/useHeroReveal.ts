@@ -4,6 +4,8 @@ import { useLayoutEffect, type RefObject } from 'react'
 const tempo = { logo: 500, button: 500, lines: 900, overlap: 0.5 }
 const buttonStart = tempo.logo * tempo.overlap
 const linesStart = buttonStart + tempo.button * tempo.overlap
+const subStart = 0
+const subDuration = 500
 const revealDuration = linesStart + tempo.lines
 const lineFrames = [
   { transform: 'translate3d(0, calc(100% + 0.25em), 0)' },
@@ -99,13 +101,17 @@ export function useHeroReveal(
     function animateLines(block: TextBlock) {
       const startTime = clock?.startTime
       if (typeof startTime !== 'number') return
+      const isSub = block.element.matches('.Hero-sub-left, .Hero-sub-right')
       for (const ink of block.layer!.querySelectorAll<HTMLElement>(
         '.Hero-line-ink',
       )) {
-        const animation = ink.animate(lineFrames, lineTiming)
-        // All three text blocks, including newly wrapped lines on resize, use
-        // exactly one timeline. Rebuilding masks does not restart the reveal.
-        animation.startTime = startTime + linesStart
+        const animation = ink.animate(lineFrames, {
+          ...lineTiming,
+          duration: isSub ? subDuration : tempo.lines,
+        })
+        // Keep a shared clock on resize, but let the small captions arrive
+        // earlier and faster than the main heading.
+        animation.startTime = startTime + (isSub ? subStart : linesStart)
         animations.add(animation)
         block.animations.push(animation)
       }
@@ -170,8 +176,8 @@ export function useHeroReveal(
     async function run() {
       if (motion.matches || typeof hero.animate !== 'function') return finish()
       texts.forEach(buildLines)
-      // One shared timeline starts each stage halfway through the previous one:
-      // logo at 0ms, button at 250ms, and masked text at 500ms.
+      // Shared clock: logo and captions at 0ms, button at 250ms,
+      // and the main heading at 500ms.
       const timeline = new Animation(
         new KeyframeEffect(null, [], { duration: revealDuration }),
         document.timeline,

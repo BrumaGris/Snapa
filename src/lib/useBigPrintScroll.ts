@@ -3,16 +3,15 @@ import { useLayoutEffect, type RefObject } from 'react'
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const title = 'Bigg prints'
 
-// Keep movement durations and text's inner staggers. Start the next content
-// element at 40% of the previous one's timeline (title, middle items, paragraph).
+// Overlap the paragraph with the middle items instead of waiting for all three.
 const nextPhaseAt = 0.4
 const titleDuration = 420
 const titleStagger = 45
 const middleDuration = 480
 const middleStagger = middleDuration * nextPhaseAt
-const lineDuration = 560
-const lineStagger = 120
-const startCoverage = 0.7
+const lineDuration = 420
+const lineStagger = 70
+const startCoverage = 0.5
 
 // Measure the actual native wraps so the reveal adapts to all three layouts
 // and to font loading without adding duplicate accessible text.
@@ -66,6 +65,7 @@ export function useBigPrintScroll(stageRef: RefObject<HTMLElement | null>) {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let animations: Animation[] = []
     let entered = false
+    let revealEnd = 0
     let frame = 0
     let disposed = false
 
@@ -188,7 +188,7 @@ export function useBigPrintScroll(stageRef: RefObject<HTMLElement | null>) {
           middleStart + index * middleStagger,
         ),
       )
-      const linesStart = middleStart + middle.length * middleStagger
+      const linesStart = middleStart + middleStagger
       rows.forEach((row, index) =>
         add(
           row,
@@ -198,6 +198,11 @@ export function useBigPrintScroll(stageRef: RefObject<HTMLElement | null>) {
           ],
           lineDuration,
           linesStart + index * lineStagger,
+        ),
+      )
+      revealEnd = Math.max(
+        ...animations.map((animation) =>
+          Number(animation.effect!.getComputedTiming().endTime),
         ),
       )
       // Hide native sources only once their visible counterparts are built.
@@ -225,6 +230,20 @@ export function useBigPrintScroll(stageRef: RefObject<HTMLElement | null>) {
         animations.forEach((animation) => {
           animation.pause()
           animation.currentTime = 0
+        })
+      }
+      if (entered) {
+        // Natural timed reveal on slow scroll; fast scroll can only advance it.
+        // Finish within the first quarter-viewport of the pin, before Choose
+        // starts covering BigPrint. Never rewind text while it remains visible.
+        const scrollProgress = clamp(
+          (viewport * (1 - startCoverage) - top) /
+            (viewport * (1 - startCoverage + 0.25)),
+        )
+        const minimumTime = scrollProgress * revealEnd
+        animations.forEach((animation) => {
+          if (Number(animation.currentTime ?? 0) < minimumTime)
+            animation.currentTime = minimumTime
         })
       }
     }

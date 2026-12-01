@@ -2,9 +2,10 @@ import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
 import { smoothScroll } from './smoothScroll'
 
 const transition = {
-  duration: 650,
-  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  duration: 520,
+  easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
 } as const
+const revealEasing = 'cubic-bezier(0.22, 1, 0.36, 1)'
 const revealDuration = 700
 const scrollDuration = 0.7
 const scrollEasing = (t: number) => 1 - Math.pow(1 - t, 3)
@@ -167,7 +168,7 @@ export function useSliderScroll(
             {
               duration: revealDuration,
               delay: index * (revealDuration / 2),
-              easing: transition.easing,
+              easing: revealEasing,
               fill: 'both',
             },
           ),

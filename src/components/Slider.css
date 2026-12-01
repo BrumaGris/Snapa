@@ -1,8 +1,8 @@
 .Slider-stage {
   position: relative;
   z-index: 2;
-  /* Three 65svh slide intervals, then the full viewport for Mask's entrance. */
-  block-size: 395svh;
+  /* Three 58svh slide intervals, then the full viewport for Mask's entrance. */
+  block-size: 374svh;
   margin-block-start: -100svh;
 }
 
