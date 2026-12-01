@@ -5,8 +5,9 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const revealAtCoverage = 0.7
 const stepDuration = 650
 const stepEasing = 'cubic-bezier(0.22, 1, 0.36, 1)'
-const scrollDuration = 0.7
-const scrollLockMs = Math.round(scrollDuration * 1000) + 80
+const scrollDuration = 0.55
+// Allow the next gesture as soon as the visual transition has finished.
+const scrollLockMs = Math.max(stepDuration, scrollDuration * 1000)
 const scrollEasing = (t: number) => 1 - Math.pow(1 - t, 3)
 
 // Read actual wrapped rows after font loading instead of hardcoding breaks for
@@ -234,6 +235,17 @@ export function useStepsScroll(stageRef: RefObject<HTMLElement | null>) {
       )
     }
 
+    // Derive all input modes from the rendered stage height. The final viewport
+    // belongs to Footer's entrance, not to another step-sized interval.
+    function stepSpacing() {
+      return (stage.clientHeight - 2 * pin.clientHeight) / panels.length
+    }
+
+    function markerOffset(marker: number) {
+      if (marker <= panels.length) return marker * stepSpacing()
+      return stage.clientHeight - pin.clientHeight
+    }
+
     function update() {
       frame = 0
       const viewport = pin.clientHeight
@@ -261,12 +273,17 @@ export function useStepsScroll(stageRef: RefObject<HTMLElement | null>) {
         else return
       }
       // Native touch/keyboard scrolling also selects whole slides, not fractions.
-      setStep(Math.min(4, Math.max(0, Math.floor(-top / viewport + 0.5))))
+      setStep(
+        Math.min(
+          panels.length,
+          Math.max(0, Math.floor(-top / stepSpacing() + 0.5)),
+        ),
+      )
     }
 
     function scrollToMarker(marker: number) {
       const start = window.scrollY + stage.getBoundingClientRect().top
-      pendingTop = start + marker * pin.clientHeight
+      pendingTop = start + markerOffset(marker)
       if (smoothScroll.current) {
         smoothScroll.current.scrollTo(pendingTop, {
           immediate: motion.matches,
@@ -295,9 +312,16 @@ export function useStepsScroll(stageRef: RefObject<HTMLElement | null>) {
       if (Math.abs(event.deltaY) < 6 || event.ctrlKey) return
       const viewport = pin.clientHeight
       const top = stage.getBoundingClientRect().top
-      const last = stage.clientHeight / viewport - 1
-      if (top > viewport * 0.1 || top < -last * viewport) return
-      const marker = top > 0 ? -1 : Math.round(-top / viewport)
+      const last = panels.length + 1
+      if (top > viewport * 0.1 || top < -markerOffset(last)) return
+      const progress = -top
+      const finalStep = markerOffset(panels.length)
+      const marker =
+        top > 0
+          ? -1
+          : progress <= finalStep
+            ? Math.round(progress / stepSpacing())
+            : panels.length + Math.round((progress - finalStep) / viewport)
       const next = marker + Math.sign(event.deltaY)
       if (next < 0 || next > last) return
       event.preventDefault()

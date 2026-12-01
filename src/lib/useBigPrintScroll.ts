@@ -3,11 +3,13 @@ import { useLayoutEffect, type RefObject } from 'react'
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const title = 'Bigg prints'
 
-// All phases share one clock: the next starts as soon as the previous ends.
+// Keep movement durations and text's inner staggers. Start the next content
+// element at 40% of the previous one's timeline (title, middle items, paragraph).
+const nextPhaseAt = 0.4
 const titleDuration = 420
 const titleStagger = 45
 const middleDuration = 480
-const middleStagger = 160
+const middleStagger = middleDuration * nextPhaseAt
 const lineDuration = 560
 const lineStagger = 120
 const startCoverage = 0.7
@@ -172,7 +174,9 @@ export function useBigPrintScroll(stageRef: RefObject<HTMLElement | null>) {
           index * titleStagger,
         ),
       )
-      const middleStart = titleDuration + (glyphs.length - 1) * titleStagger
+      const middleStart =
+        (titleDuration + Math.max(0, glyphs.length - 1) * titleStagger) *
+        nextPhaseAt
       middle.forEach((item, index) =>
         add(
           item,
@@ -184,8 +188,7 @@ export function useBigPrintScroll(stageRef: RefObject<HTMLElement | null>) {
           middleStart + index * middleStagger,
         ),
       )
-      const linesStart =
-        middleStart + middleDuration + (middle.length - 1) * middleStagger
+      const linesStart = middleStart + middle.length * middleStagger
       rows.forEach((row, index) =>
         add(
           row,

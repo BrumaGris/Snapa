@@ -1,9 +1,8 @@
 .BigPrint-stage {
   position: relative;
   z-index: 4;
-  /* Keep the section pinned while its timed reveal runs, then leave the
-     completed composition in view before the pin releases. */
-  block-size: 300svh;
+  /* Shorter static hold; keep the reveal timings and the full Choose entrance. */
+  block-size: 250svh;
   margin-block-start: -100svh;
   background: var(--color-intro-bg);
 }

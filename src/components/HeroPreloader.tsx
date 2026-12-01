@@ -5,10 +5,10 @@ import './HeroPreloader.css'
 // Keep one complete replacement even on a warm cache so steps 01–05 are visible.
 const tempo = {
   dark: 220,
-  letter: 900,
-  stagger: 100,
+  letter: 750,
+  stagger: 80,
   hold: 260,
-  dock: 1000,
+  dock: 500,
   dissolve: 800,
   fontWait: 2500,
   maxWait: 15000,

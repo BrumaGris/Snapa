@@ -21,6 +21,7 @@ export function useSliderScroll(
 
   useLayoutEffect(() => {
     const section = sectionRef.current!
+    const pin = section.querySelector<HTMLElement>('.Slider')!
     const intro =
       section.previousElementSibling?.querySelector<HTMLElement>('.Intro')
     const images = [
@@ -34,11 +35,8 @@ export function useSliderScroll(
     )
     const right = section.querySelector<HTMLElement>('.Slider-right')!
     const revealSteps = [
-      [right.querySelector<HTMLElement>('.Slider-title')!],
-      ...items.map((item, index) => [
-        buttons[index],
-        item.querySelector<HTMLElement>('.Slider-list-line')!,
-      ]),
+      right.querySelector<HTMLElement>('.Slider-title')!,
+      ...buttons,
     ]
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let active = 0
@@ -47,6 +45,7 @@ export function useSliderScroll(
     let animations: Animation[] = []
     let revealAnimations: Animation[] = []
     let entered = false
+    let linesReady = false
     let pendingTop: number | null = null
     let scrollTimer = 0
     let clickGeneration = 0
@@ -138,6 +137,7 @@ export function useSliderScroll(
 
     function resetReveal() {
       entered = false
+      linesReady = false
       revealAnimations.forEach((animation) => {
         animation.pause()
         animation.currentTime = 0
@@ -158,8 +158,8 @@ export function useSliderScroll(
       if (revealAnimations.length) {
         revealAnimations.forEach((animation) => animation.play())
       } else {
-        revealAnimations = revealSteps.flatMap((elements, index) => {
-          const button = elements[0].animate(
+        revealAnimations = revealSteps.map((element, index) =>
+          element.animate(
             [
               { opacity: 0, transform: 'translateY(1.5rem)' },
               { opacity: 1, transform: 'translateY(0)' },
@@ -170,26 +170,32 @@ export function useSliderScroll(
               easing: transition.easing,
               fill: 'both',
             },
-          )
-          if (index === 0) return [button]
-          const line = elements[1].animate(
-            [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-            {
-              duration: 450,
-              delay: index * (revealDuration / 2),
-              easing: transition.easing,
-              fill: 'both',
-            },
-          )
-          return [button, line]
-        })
+          ),
+        )
       }
-      // The last line now finishes before its text; wait for the text instead.
-      const lastText = revealAnimations.at(-2)
+      const firstItem = revealAnimations[1]
+      if (firstItem)
+        firstItem.onfinish = () => {
+          if (!entered) return
+          linesReady = true
+          schedule()
+        }
+      const lastText = revealAnimations.at(-1)
       if (lastText)
         lastText.onfinish = () => {
-          if (entered) right.dataset.reveal = 'revealed'
+          if (!entered) return
+          right.dataset.reveal = 'revealed'
+          schedule()
         }
+    }
+
+    // Use the same rendered geometry for native scroll and click destinations.
+    // Reserve one viewport for the pin and one for Mask's incoming overlay.
+    function slideSpacing() {
+      return (
+        (section.clientHeight - 2 * pin.clientHeight) /
+        Math.max(1, slideCount - 1)
+      )
     }
 
     function update() {
@@ -203,6 +209,12 @@ export function useSliderScroll(
         if (coverage >= 0.7) startReveal()
         else if (coverage < 0.3 && entered) resetReveal()
       }
+      // Start as soon as the first item has arrived, without waiting for the
+      // remaining items or the section to reach its sticky position.
+      right.toggleAttribute(
+        'data-lines-ready',
+        motion.matches || typeof right.animate !== 'function' || linesReady,
+      )
       // A click chooses its image directly; ignore the intermediate scroll
       // positions while the page travels to that slide's sticky marker.
       if (pendingTop !== null && Math.abs(window.scrollY - pendingTop) < 2) {
@@ -210,9 +222,9 @@ export function useSliderScroll(
         window.clearTimeout(scrollTimer)
       }
       if (pendingTop !== null) return
-      // The pin begins when the section reaches the top of the viewport.
-      // Each half-screen boundary selects the next slide in either direction.
-      const progress = -top / viewport
+      // Select the nearest marker in either direction; shorter spacing means
+      // fewer wheel/touch movements without speeding up the image animation.
+      const progress = -top / slideSpacing()
       goTo(clamp(Math.floor(progress + 0.5), 0, slideCount - 1))
     }
 
@@ -266,7 +278,7 @@ export function useSliderScroll(
     clickRef.current = (index) => {
       if (index < 0 || index >= slideCount) return
       const start = window.scrollY + section.getBoundingClientRect().top
-      pendingTop = start + index * window.innerHeight
+      pendingTop = start + index * slideSpacing()
       window.clearTimeout(scrollTimer)
       const thisClick = ++clickGeneration
       goTo(index)
@@ -321,6 +333,7 @@ export function useSliderScroll(
       motion.removeEventListener('change', onMotionChange)
       settle()
       clearReveal()
+      right.removeAttribute('data-lines-ready')
       intro?.style.removeProperty('--slider-cover-opacity')
     }
   }, [sectionRef, slideCount])

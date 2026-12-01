@@ -43,7 +43,14 @@ main[aria-busy='true']:not([data-restoring]) .Slider {
   transform: none !important;
 }
 
-.Slider-stage[data-restored] .Slider-list-line,
+.Slider-stage[data-restored] .Slider-list-line {
+  transform: scaleX(0) !important;
+}
+
+.Slider-stage[data-restored] .Slider-list-item[data-active] .Slider-list-line {
+  transform: scaleX(1) !important;
+}
+
 .Footer[data-restored] .Footer-logo-rule,
 .Footer[data-restored] .Footer-menu-rule,
 .Footer[data-restored] .Footer-text-rule {

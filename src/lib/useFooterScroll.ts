@@ -4,7 +4,9 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const startCoverage = 0.7
 const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
-// One shared clock: the next phase starts as soon as the previous one ends.
+// Keep each movement's duration; start the next phase at 70% of this one's
+// timeline (including its stagger), overlapping the remaining 30%.
+const nextPhaseAt = 0.7
 const titleDuration = 420
 const titleStagger = 45
 const itemDuration = 480
@@ -198,7 +200,9 @@ export function useFooterScroll(stageRef: RefObject<HTMLElement | null>) {
         stage.dataset.titleDone = 'true'
       })
 
-      let cursor = titleDuration + Math.max(0, glyphs.length - 1) * titleStagger
+      let cursor =
+        (titleDuration + Math.max(0, glyphs.length - 1) * titleStagger) *
+        nextPhaseAt
 
       function menuBlock() {
         cue(menuRule, growRule, itemDuration, cursor)
@@ -221,13 +225,15 @@ export function useFooterScroll(stageRef: RefObject<HTMLElement | null>) {
             link?.setAttribute('data-revealed', '')
           })
         })
-        cursor += itemDuration + Math.max(0, menuItems.length - 1) * itemStagger
+        cursor +=
+          (itemDuration + Math.max(0, menuItems.length - 1) * itemStagger) *
+          nextPhaseAt
       }
 
       function logoBlock() {
         cue(logoRule, growRule, blockDuration, cursor)
         cue(logoImage, fadeUp, blockDuration, cursor)
-        cursor += blockDuration
+        cursor += blockDuration * nextPhaseAt
       }
 
       function textBlock() {
@@ -235,7 +241,9 @@ export function useFooterScroll(stageRef: RefObject<HTMLElement | null>) {
         rows.forEach((row, index) =>
           cue(row, rise, lineDuration, cursor + index * lineStagger),
         )
-        cursor += lineDuration + Math.max(0, rows.length - 1) * lineStagger
+        cursor +=
+          (lineDuration + Math.max(0, rows.length - 1) * lineStagger) *
+          nextPhaseAt
       }
 
       // Tablet and mobile show the logo before the menu.

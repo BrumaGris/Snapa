@@ -1,8 +1,8 @@
 .Slider-stage {
   position: relative;
   z-index: 2;
-  /* Let the fourth slide settle for half a viewport before Mask rides in. */
-  block-size: 500svh;
+  /* Three 65svh slide intervals, then the full viewport for Mask's entrance. */
+  block-size: 395svh;
   margin-block-start: -100svh;
 }
 
@@ -63,10 +63,6 @@
 .Slider-right[data-reveal='pending'] .Slider-list-button {
   opacity: 0;
   transform: translateY(1.5rem);
-}
-
-.Slider-right[data-reveal='pending'] .Slider-list-line {
-  transform: scaleX(0);
 }
 
 .Slider-title {
@@ -147,7 +143,21 @@
   inset-block-end: 0;
   block-size: 1px;
   background: currentcolor;
+  transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 220ms ease-out;
+}
+
+.Slider-right[data-lines-ready]
+  .Slider-list-item[data-active]
+  .Slider-list-line {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Slider-list-line {
+    transition: none;
+  }
 }
 
 @media (min-width: 30.0625rem) {
